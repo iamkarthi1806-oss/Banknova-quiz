@@ -67,3 +67,56 @@ async function loginStudent() {
   message.textContent = "Login successful! Welcome to BankNova.";
   showPage("home");
 }
+async function createQuiz() {
+  const title = document.getElementById("quizTitle").value.trim();
+  const description = document.getElementById("quizDescription").value.trim();
+  const subject = document.getElementById("quizSubject").value.trim();
+  const duration = Number(document.getElementById("quizDuration").value);
+  const message = document.getElementById("adminMessage");
+
+  if (!title || !duration || duration < 1) {
+    message.textContent = "Enter a quiz title and valid duration.";
+    return;
+  }
+
+  const { data: { user }, error: authError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (authError || !user) {
+    message.textContent = "Please login with your admin account first.";
+    return;
+  }
+
+  const { data: profile, error: profileError } =
+    await window.supabaseClient
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .single();
+
+  if (profileError || profile.role !== "admin") {
+    message.textContent = "Admin access only.";
+    return;
+  }
+
+  const { error } = await window.supabaseClient
+    .from("quizzes")
+    .insert([{
+      title: title,
+      description: subject ? subject + " - " + description : description,
+      duration_minutes: duration,
+      is_published: false,
+      is_paid: false,
+      price: 0
+    }]);
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "Quiz created successfully! Now add questions.";
+  document.getElementById("quizTitle").value = "";
+  document.getElementById("quizDescription").value = "";
+  document.getElementById("quizSubject").value = "";
+}
