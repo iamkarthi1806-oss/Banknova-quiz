@@ -16,7 +16,29 @@
 </nav>
   </header>
   <main>
-    
+    <section id="auth" class="page hidden">
+  <div class="result-box">
+    <h1>Student <span class="accent">Login</span></h1>
+    <p>Create your BankNova account or log in.</p>
+
+    <label>Full Name
+      <input id="authName" type="text" placeholder="Enter your name">
+    </label>
+
+    <label>Email
+      <input id="authEmail" type="email" placeholder="Enter your email">
+    </label>
+
+    <label>Password
+      <input id="authPassword" type="password" placeholder="Enter password">
+    </label>
+
+    <button class="primary" onclick="registerStudent()">Register</button>
+    <button class="secondary" onclick="loginStudent()">Login</button>
+
+    <p id="authMessage"></p>
+  </div>
+</section>
  <section id="admin" class="page hidden">
   <h1>BankNova <span class="accent">Quiz Creator</span></h1>
 
