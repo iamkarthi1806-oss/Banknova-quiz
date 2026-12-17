@@ -14,3 +14,56 @@ function nextQuestion(){if(current<questions.length-1){current++;renderQuestion(
 function prevQuestion(){if(current>0){current--;renderQuestion();}}
 function finishQuiz(){if(timerInterval)clearInterval(timerInterval);let score=questions.reduce((sum,q,i)=>sum+(answers[i]===q.a?1:0),0);showPage('result');document.getElementById('scoreTitle').textContent=`${score} / ${questions.length}`;document.getElementById('scoreText').textContent=`Correct answers: ${score} · Accuracy: ${Math.round(score/questions.length*100)}%`;}
 function addQuestion(){let q=document.getElementById('newQuestion').value.trim(),o=[0,1,2,3].map(i=>document.getElementById('opt'+i).value.trim()),a=Number(document.getElementById('correct').value);if(!q||o.some(x=>!x)){document.getElementById('adminMessage').textContent='Please fill in the question and all four options.';return;}questions.push({q,o,a});document.getElementById('adminMessage').textContent='Question added to this browser session! Quiz now has '+questions.length+' questions.';document.getElementById('newQuestion').value='';[0,1,2,3].forEach(i=>document.getElementById('opt'+i).value='');}
+
+async function registerStudent() {
+  const name = document.getElementById("authName").value.trim();
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+
+  const message = document.getElementById("authMessage");
+
+  if (!name || !email || !password) {
+    message.textContent = "Please fill all fields.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "Password must be at least 6 characters.";
+    return;
+  }
+
+  const { data, error } = await window.supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name: name }
+    }
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "Registration successful! Check your email to confirm your account.";
+}
+
+async function loginStudent() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+
+  const message = document.getElementById("authMessage");
+
+  const { data, error } = await window.supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "Login successful! Welcome to BankNova.";
+  showPage("home");
+}
