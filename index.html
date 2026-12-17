@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BankNova | MrMockX Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">BANKNOVA <span>| MrMockX</span></div>
+    <nav><button class="nav-btn" onclick="showPage('home')">Home</button><button class="nav-btn" onclick="showPage('admin')">Admin</button></nav>
+  </header>
+  <main>
+    <section id="home" class="page">
+      <div class="hero">
+        <p class="eyebrow">ONLINE MOCK TEST PLATFORM</p>
+        <h1>Practice smarter.<br><span>Rank higher.</span></h1>
+        <p>Bank exams • Static GK • Current Affairs • Computer</p>
+        <button class="primary" onclick="startQuiz()">Start Demo Quiz</button>
+      </div>
+      <h2>Available Quiz</h2>
+      <article class="quiz-card">
+        <div><strong>Static GK — Demo Test</strong><p>5 questions · 4 options · 5 minutes</p></div>
+        <span class="tag">FREE DEMO</span>
+      </article>
+      <p class="note">This is a starter demo. Student accounts, secure payments and public hosting will be added in later steps.</p>
+    </section>
+
+    <section id="quiz" class="page hidden">
+      <div class="quiz-top"><span id="progress">Question 1 of 5</span><span id="timer">05:00</span></div>
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <h2 id="questionText"></h2>
+      <div id="options" class="options"></div>
+      <div class="quiz-actions"><button class="secondary" onclick="prevQuestion()">Previous</button><button class="primary" onclick="nextQuestion()">Next</button></div>
+    </section>
+
+    <section id="result" class="page hidden">
+      <div class="result-box"><p class="eyebrow">TEST COMPLETED</p><h1 id="scoreTitle">Your Result</h1><p id="scoreText"></p><button class="primary" onclick="showPage('home')">Back to Home</button></div>
+    </section>
+
+    <section id="admin" class="page hidden">
+      <h1>Admin <span class="accent">Panel</span></h1>
+      <p class="note">Starter demo admin: add a question to this browser's quiz list. This is not yet a secure online admin login.</p>
+      <label>Question <textarea id="newQuestion" placeholder="Enter your question"></textarea></label>
+      <label>Option A <input id="opt0"></label>
+      <label>Option B <input id="opt1"></label>
+      <label>Option C <input id="opt2"></label>
+      <label>Option D <input id="opt3"></label>
+      <label>Correct option <select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label>
+      <button class="primary" onclick="addQuestion()">Add Question</button>
+      <p id="adminMessage"></p>
+      <button class="secondary" onclick="showPage('home')">Back to Home</button>
+    </section>
+  </main>
+  <footer>© BankNova | MrMockX · Quiz practice platform</footer>
+  <script src="app.js"></script>
+</body>
+</html>
